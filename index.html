@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senin İçin Bir Kalp Mesajı ❤️</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script>
+        const correctPassword = "1754"; // İSTEDİĞİNİZ ŞİFREYİ BURAYA YAZIN!
+
+        function checkPassword() {
+            const userInput = document.getElementById('passwordInput').value.toLowerCase();
+            const passwordArea = document.getElementById('password-area');
+            const contentArea = document.getElementById('main-content');
+            
+            if (userInput === correctPassword) {
+                passwordArea.style.opacity = '0'; 
+                setTimeout(() => {
+                    passwordArea.style.display = 'none';
+                    contentArea.style.display = 'block';
+                    
+                    // Gül yaprakları animasyonunu başlat
+                    document.getElementById('rose-petals-area').style.display = 'block';
+                    
+                    // İçerik açıldıktan sonra animasyonları başlat
+                    setTimeout(() => {
+                        document.getElementById('animated-title').style.opacity = 1; 
+                        document.getElementById('animated-title').style.transform = 'translateY(0)'; 
+                        document.querySelector('.heart-animation-area').style.opacity = 1; 
+                        document.querySelector('.main-content-row').style.opacity = 1; 
+                        document.querySelector('.button').style.opacity = 1; 
+                        document.querySelector('.baby-photo').style.opacity = 1; 
+                    }, 100); 
+
+                }, 500); 
+            } else {
+                const errorElement = document.getElementById('error-message');
+                errorElement.textContent = "Yanlış anahtar! Lütfen tekrar dene.";
+                errorElement.style.opacity = 1;
+            }
+        }
+    </script>
+</head>
+<body>
+    
+    <div id="password-area" class="password-box">
+        <i class="fas fa-heartbeat password-icon"></i> <h2>Gizli Mesajın Anahtarını Gir</h2>
+        <input type="password" id="passwordInput" placeholder="Anahtarı buraya yaz..." />
+        <button onclick="checkPassword()" class="button">Kilidi Aç</button>
+        <p id="error-message" style="opacity: 0; color: #e91e63; margin-top: 15px; transition: opacity 0.5s;"></p>
+    </div>
+
+    <div id="main-content" style="display: none;">
+        
+        <img src="pepe.jpg.jpg" alt="Küçük Bir Sürpriz" class="baby-photo" style="opacity: 0; transition: opacity 1s ease-in 2.5s;">
+
+        <div class="container">
+            <h1 id="animated-title" style="opacity: 0; transform: translateY(20px); transition: opacity 1s ease-out, transform 1s ease-out;">
+                Sen Benim En Güzel Hatalarımdansın
+            </h1>
+            
+            <div class="heart-animation-area" style="opacity: 0; transition: opacity 1s ease-in 0.5s;">
+                <div class="heart"></div>
+                <div class="heart heart2"></div> 
+            </div>
+            
+            <div class="main-content-row" style="opacity: 0; transition: opacity 1s ease-in 1s;">
+                <img src="ortak_foto.jpg.jpg" alt="İkimizin Güzel Bir Anı" class="photo">
+                
+                <p class="message-box">
+                   Canım Sevgilim, <br><br>
+            Son zamanlarda çok tutarsız davrandım ve bu da seni üzdü biliyorum seni çok özledim ve senden
+            vazgçme gibi bir niyetim asla olmadı olmayacakta ben seni sokakta bulmadım bazen kavgalar olur anlaşmazlıklar olur 
+            ilişkiyi tam anlamıyla yapan şeyler bunlardır umarım beni affedebilirsin seni böyle bir duruma soktuğum için özür dilerim
+            seni canımdan bile çok seviyorum güzel kızım❤️<br><br>
+
+                </p>
+            </div>
+
+            <a href="mailto:senin_mail_adresin@example.com?subject=Barıştık!&body=Mesajını%20aldım%20ve%20gülümsettim. " class="button" style="opacity: 0; transition: opacity 1s ease-in 2s;">
+                ❤️ Benimle Barışmak İster Misin? ❤️
+            </a>
+            <p class="caption"> (Butona tıklayınca sana mail gönderebilir) </p>
+        </div><div id="rose-petals-area" class="rose-petals-container" style="display: none;">
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+        <div class="rose-petal"></div>
+    </div>
+
+</body>
+</html>
